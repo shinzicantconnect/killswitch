@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #07070c;
+  --color-panel: #0f0f1a;
+  --color-pixel-frame: #111122;
+  --color-accent: #a855f7;
+  --color-accent-bright: #c084fc;
+  --color-safe: #10b981;
+  --color-threat: #ef4444;
+  --font-mono: var(--font-jetbrains-mono), "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-pixel: var(--font-press-start), monospace;
+  --font-vt: var(--font-vt323), monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #07070c;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+}
+
+.font-pixel {
+  font-family: var(--font-press-start), monospace;
+}
+
+.font-vt {
+  font-family: var(--font-vt323), monospace;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Stepped 16-bit pixel borders (no rounded corners) */
+.pixel-box-purple {
+  box-shadow:
+    -3px 0 0 0 #a855f7,
+    3px 0 0 0 #a855f7,
+    0 -3px 0 0 #a855f7,
+    0 3px 0 0 #a855f7,
+    0 0 24px rgba(168, 85, 247, 0.22);
+}
+
+.pixel-box-slate {
+  box-shadow:
+    -2px 0 0 0 #33335a,
+    2px 0 0 0 #33335a,
+    0 -2px 0 0 #33335a,
+    0 2px 0 0 #33335a;
+}
+
+.pixel-box-emerald {
+  box-shadow:
+    -2px 0 0 0 #10b981,
+    2px 0 0 0 #10b981,
+    0 -2px 0 0 #10b981,
+    0 2px 0 0 #10b981,
+    0 0 18px rgba(16, 185, 129, 0.2);
+}
+
+.pixel-btn-arcade {
+  box-shadow:
+    -3px 0 0 0 #c084fc,
+    3px 0 0 0 #c084fc,
+    0 -3px 0 0 #c084fc,
+    0 3px 0 0 #c084fc,
+    0 6px 0 0 #581c87,
+    0 0 28px rgba(168, 85, 247, 0.35);
+  transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+}
+
+.pixel-btn-arcade:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    -3px 0 0 0 #e9d5ff,
+    3px 0 0 0 #e9d5ff,
+    0 -3px 0 0 #e9d5ff,
+    0 3px 0 0 #e9d5ff,
+    0 8px 0 0 #6b21a8,
+    0 0 36px rgba(192, 132, 252, 0.55);
+}
+
+.pixel-btn-arcade:active {
+  transform: translateY(3px);
+  box-shadow:
+    -3px 0 0 0 #c084fc,
+    3px 0 0 0 #c084fc,
+    0 -3px 0 0 #c084fc,
+    0 3px 0 0 #c084fc,
+    0 2px 0 0 #581c87;
+}
+
+@keyframes pixel-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.55));
+  }
+  50% {
+    filter: drop-shadow(0 0 20px rgba(192, 132, 252, 0.9));
+  }
+}
+
+.animate-pixel-pulse {
+  animation: pixel-pulse 2.2s steps(4) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.pixel-cursor {
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+/* Custom sleek terminal scrollbar */
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #07070c;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #27273f;
+  border-radius: 3px;
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a855f7;
+}
+
+/* Subtle CRT scanlines + curvature vignette overlay */
+.crt-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.26) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.crt-vignette {
+  background: radial-gradient(
+    circle at center,
+    transparent 58%,
+    rgba(3, 3, 10, 0.68) 100%
+  );
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
